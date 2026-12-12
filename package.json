@@ -1,0 +1,20 @@
+{
+  "name": "ibrahim-connect",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ibrahim Connect — Connecting People. Empowering the Future.",
+  "scripts": {
+    "db:generate": "drizzle-kit generate"
+  },
+  "dependencies": {
+    "@netlify/database": "^2.0.4",
+    "@netlify/functions": "^7.0.0",
+    "drizzle-orm": "1.0.0-beta.22"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "drizzle-kit": "1.0.0-beta.22",
+    "typescript": "^7.0.2"
+  }
+}
