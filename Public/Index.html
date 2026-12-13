@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Ibrahim Connect</title>
+<style>
+:root{--gold:#d6a928;--black:#080808;--panel:#171717}
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:white;font-family:Arial,sans-serif}
+header{padding:24px 18px;background:#111;border-bottom:2px solid var(--gold)}
+.brand{font-size:26px;font-weight:bold;color:var(--gold)}
+.tagline{font-size:12px;color:#bbb;margin-top:6px}
+main{max-width:850px;margin:auto;padding:18px;padding-bottom:50px}
+nav{display:flex;gap:8px;overflow:auto;margin:15px 0}
+button{border:0;border-radius:8px;background:var(--gold);padding:13px 16px;font-weight:bold;cursor:pointer}
+nav button{white-space:nowrap}
+.panel{background:var(--panel);border:1px solid #333;border-radius:13px;padding:18px;margin:15px 0}
+h2{color:var(--gold)}
+input,select{width:100%;padding:14px;margin:8px 0;background:#090909;color:white;border:1px solid #555;border-radius:8px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tile{background:#222;padding:17px;border:1px solid #444;border-radius:10px}
+.price{color:var(--gold);font-weight:bold;margin-top:8px}
+.small{color:#aaa;font-size:12px;line-height:1.5}
+.message{padding:12px;background:#222;border-radius:8px;margin-top:10px}
+.hidden{display:none}
+footer{text-align:center;padding:25px;color:#999;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">IBRAHIM CONNECT</div>
+<div class="tagline">Connecting People. Empowering the Future.</div>
+</header>
+<main>
+<nav>
+<button onclick="page('home')">Home</button>
+<button onclick="page('data')">Buy Data</button>
+<button onclick="page('airtime')">Airtime</button>
+<button onclick="page('account')">Account</button>
+<button onclick="page('orders')">Orders</button>
+</nav>
+
+<section id="home" class="panel">
+<h2>Welcome to Ibrahim Connect</h2>
+<p>Connecting people and empowering the future through digital services.</p>
+<div class="grid">
+<div class="tile">MTN</div><div class="tile">Airtel</div>
+<div class="tile">Glo</div><div class="tile">9mobile</div>
+</div>
+<h3>Our Services</h3>
+<p>Mobile data · Airtime · Customer accounts · Order management</p>
+</section>
+
+<section id="data" class="panel hidden">
+<h2>Buy Mobile Data</h2>
+<label>Choose network</label>
+<select id="network">
+<option>MTN</option><option>Airtel</option>
+<option>Glo</option><option>9mobile</option>
+</select>
+<label>Choose package</label>
+<select id="package">
+<option>500MB - Daily</option>
+<option>1GB - Daily</option>
+<option>2GB - Weekly</option>
+<option>5GB - Monthly</option>
+<option>10GB - Monthly</option>
+</select>
+<input id="phone" placeholder="Recipient phone number" inputmode="tel">
+<button onclick="order()">Continue</button>
+<div id="orderMessage" class="message">Select a package to continue.</div>
+<p class="small">Purchases will be enabled after payment and authorised supplier connections are configured.</p>
+</section>
+
+<section id="airtime" class="panel hidden">
+<h2>Buy Airtime</h2>
+<select id="airNetwork">
+<option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option>
+</select>
+<input id="airPhone" placeholder="Phone number">
+<input id="airAmount" type="number" placeholder="Amount in naira">
+<button onclick="airtime()">Continue</button>
+<div id="airMessage" class="message">Airtime supplier connection is awaiting setup.</div>
+</section>
+
+<section id="account" class="panel hidden">
+<h2>Customer Account</h2>
+<input type="email" placeholder="Email address">
+<input type="password" placeholder="Password">
+<button onclick="accountMessage()">Sign In / Register</button>
+<div id="accountMessage" class="message">Account service will be connected before customer registration opens.</div>
+</section>
+
+<section id="orders" class="panel hidden">
+<h2>My Orders</h2>
+<p>Order history and delivery tracking will appear here after customer accounts and the backend are connected.</p>
+</section>
+
+<section class="panel">
+<h2>Customer Support</h2>
+<p>Welcome to Ibrahim Connect customer support.</p>
+<p class="small">Official support contacts will be added when established.</p>
+</section>
+</main>
+<footer>
+IBRAHIM CONNECT<br>
+Connecting People. Empowering the Future.<br>
+© 2026
+</footer>
+<script>
+function page(id){
+document.querySelectorAll('main section[id]').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+function order(){
+const phone=document.getElementById('phone').value.trim();
+if(!/^\+?\d{10,15}$/.test(phone)){
+document.getElementById('orderMessage').textContent='Please enter a valid phone number.';
+return;
+}
+document.getElementById('orderMessage').textContent='Your package selection is ready. Payment and data delivery are not active yet.';
+}
+function airtime(){
+document.getElementById('airMessage').textContent='Airtime purchases will open after the supplier and payment connections are completed.';
+}
+function accountMessage(){
+document.getElementById('accountMessage').textContent='Customer registration will open when secure account services are connected.';
+}
+</script>
+</body>
+</html>
